@@ -1,0 +1,39 @@
+networks:
+    profashion:
+
+services:
+    nginx:
+        image: nginx:latest
+        working_dir: /var/www
+        ports:
+            - "80:80"
+        volumes:
+            - './public:/var/www/public'
+            - './storage/app:/var/www/storage/app:cached'
+            - './docker/nginx/nginx-site.conf:/etc/nginx/conf.d/default.conf'
+        networks:
+            - profashion
+    php-fpm:
+        build:
+            context: ./docker/php
+            dockerfile: Dockerfile
+            args:
+                - UID=${UID-1000}
+                - GID=${GID-1000}
+        image: profashion-php-fpm
+        working_dir: /var/www
+        volumes:
+            - './:/var/www/'
+        networks:
+            - profashion
+    mysql:
+        image: mysql:8.1.0
+        ports:
+            - "3306:3306"
+        environment:
+            MYSQL_DATABASE: profashion
+            MYSQL_ROOT_PASSWORD: password
+        volumes:
+            - './storage/db-data:/var/lib/mysql'
+        networks:
+            - profashion
