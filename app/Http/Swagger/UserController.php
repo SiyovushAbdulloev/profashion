@@ -123,6 +123,90 @@ use OpenApi\Annotations as OA;
  *             )
  *         )
  *     )
+ * ),
+ *
+ * @OA\Post(
+ *     path="/api/users",
+ *     summary="Create a user",
+ *     tags={"Users"},
+ *
+ *     @OA\RequestBody(
+ *         @OA\JsonContent(
+ *                 @OA\Property(
+ *                     property="name",
+ *                     type="string",
+ *                     example="Maximum 255 letters",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="email",
+ *                     type="string",
+ *                     example="validemail@gmail.com",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="password",
+ *                     type="string",
+ *                     example="Minimum 8 letters",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="password_confirmation",
+ *                     type="string",
+ *                     example="Minimum 8 letters",
+ *                 ),
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="User successfully created",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="data",
+ *                 type="object",
+ *                 @OA\Property(
+ *                     property="id",
+ *                     type="number",
+ *                     example=1,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="name",
+ *                     type="string",
+ *                     example="Tesing full name",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="email",
+ *                     type="string",
+ *                     example="unique_email@gmail.com",
+ *                 ),
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=422,
+ *         description="Validation errors",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Email must be unique",
+ *             ),
+ *             @OA\Property(
+ *                 property="errors",
+ *                 type="object",
+ *
+ *                  @OA\Property(
+ *                      property="email",
+ *                      type="array",
+ *                      @OA\Items(
+ *                          type="string",
+ *                          example="Email is required",
+ *                      )
+ *                  )
+ *             ),
+ *         )
+ *     )
  * )
  */
 class UserController

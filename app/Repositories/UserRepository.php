@@ -11,4 +11,9 @@ class UserRepository
     {
         return User::query()->paginate();
     }
+
+    public function create(array $data): User
+    {
+        return User::query()->create($data);
+    }
 }
