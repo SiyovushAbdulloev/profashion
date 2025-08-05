@@ -207,6 +207,59 @@ use OpenApi\Annotations as OA;
  *             ),
  *         )
  *     )
+ * ),
+ *
+ * @OA\Get(
+ *     path="/api/users/{id}",
+ *     summary="Get user by id",
+ *     tags={"Users"},
+ *
+ *     @OA\Parameter(
+ *         description="Id of a user",
+ *         in="path",
+ *         name="id",
+ *         required=true,
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="User's data",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                  property="data",
+ *                  type="object",
+ *                  @OA\Property(
+ *                      property="id",
+ *                      type="number",
+ *                      example=10,
+ *                  ),
+ *                  @OA\Property(
+ *                      property="name",
+ *                      type="string",
+ *                      example="Testing full name",
+ *                  ),
+ *                  @OA\Property(
+ *                      property="email",
+ *                      type="string",
+ *                      example="validemail@gmail.com",
+ *                  ),
+ *              )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=404,
+ *         description="User not found",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                  property="message",
+ *                  type="string",
+ *                  example="No query results for model...",
+ *             )
+ *         )
+ *     )
  * )
  */
 class UserController
