@@ -52,4 +52,18 @@ class CommentController extends Controller
 
         return CommentResource::make($service->getById($comment));
     }
+
+    public function update(
+        StoreRequest $request,
+        CommentService $service,
+        int $user,
+        int $post,
+        int $comment
+    ): PostResource {
+        if (!$this->policy->view($user, $post, $comment)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
+        return PostResource::make($service->update($comment, $request->validated()));
+    }
 }

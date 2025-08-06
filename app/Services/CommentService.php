@@ -30,4 +30,11 @@ class CommentService
     {
         return $this->repository->getById($id);
     }
+
+    public function update(int $comment, array $data): Comment
+    {
+        $comment = $this->repository->getById($comment);
+
+        return $this->repository->update($comment, $data);
+    }
 }

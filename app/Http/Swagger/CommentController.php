@@ -324,6 +324,118 @@ use OpenApi\Annotations as OA;
  *           )
  *       ),
  *   ),
+ *
+ * @OA\Put(
+ *       path="/api/users/{user}/posts/{post}/comments/{id}",
+ *       summary="Update a user post's comment",
+ *       tags={"Comments"},
+ *
+ *       @OA\Parameter(
+ *           description="Id of a comment",
+ *           name="id",
+ *           in="path",
+ *           required=true
+ *       ),
+ *
+ *       @OA\Parameter(
+ *           description="Id of a post",
+ *           name="post",
+ *           in="path",
+ *           required=true
+ *       ),
+ *
+ *       @OA\Parameter(
+ *           description="Id of a user",
+ *           name="user",
+ *           in="path",
+ *           required=true
+ *       ),
+ *
+ *       @OA\RequestBody(
+ *            @OA\JsonContent(
+ *                    @OA\Property(
+ *                        property="body",
+ *                        type="string",
+ *                        example="Maximum 500 letters",
+ *                    )
+ *            )
+ *        ),
+ *
+ *       @OA\Response(
+ *           response=200,
+ *           description="User post's comment successfully updated",
+ *
+ *           @OA\JsonContent(
+ *               @OA\Property(
+ *                   property="data",
+ *                   type="object",
+ *
+ *                   @OA\Property(
+ *                       property="id",
+ *                       type="number",
+ *                       example=3,
+ *                   ),
+ *                   @OA\Property(
+ *                       property="body",
+ *                       type="string",
+ *                       example="Testing body of a comment",
+ *                   ),
+ *               )
+ *           )
+ *       ),
+ *
+ *       @OA\Response(
+ *            response=404,
+ *            description="User not found|Post not found|Comment not found",
+ *
+ *            @OA\JsonContent(
+ *                @OA\Property(
+ *                     property="message",
+ *                     type="string",
+ *                     example="No query results for model...",
+ *                )
+ *            )
+ *        ),
+ *
+ *       @OA\Response(
+ *            response=422,
+ *            description="Validation errors",
+ *
+ *            @OA\JsonContent(
+ *                @OA\Property(
+ *                    property="message",
+ *                    type="string",
+ *                    example="Body is required",
+ *                ),
+ *                @OA\Property(
+ *                    property="errors",
+ *                    type="object",
+ *
+ *                     @OA\Property(
+ *                         property="body",
+ *                         type="array",
+ *                         @OA\Items(
+ *                             type="string",
+ *                             example="Body must be less than 500 letters",
+ *                         )
+ *                     )
+ *                ),
+ *            )
+ *        ),
+ *
+ *      @OA\Response(
+ *            response=403,
+ *            description="User can get only their comments' data",
+ *
+ *            @OA\JsonContent(
+ *                @OA\Property(
+ *                     property="message",
+ *                     type="string",
+ *                     example="This action is unauthorized.",
+ *                )
+ *            )
+ *        ),
+ *   ),
  */
 class CommentController
 {

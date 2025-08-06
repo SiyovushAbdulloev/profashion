@@ -23,4 +23,11 @@ class CommentRepository
     {
         return Comment::query()->findOrFail($id);
     }
+
+    public function update(Comment $comment, array $data): Comment
+    {
+        $comment->update($data);
+
+        return $comment;
+    }
 }
