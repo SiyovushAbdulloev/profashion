@@ -28,4 +28,11 @@ class PostService
     {
         return $this->repository->getById($id);
     }
+
+    public function update(int $post, array $data): Post
+    {
+        $post = $this->repository->getById($post);
+
+        return $this->repository->update($post, $data);
+    }
 }

@@ -37,4 +37,18 @@ class PostController extends Controller
 
         return PostResource::make($service->getById($post));
     }
+
+    public function update(
+        StoreRequest $request,
+        PostService $service,
+        int $user,
+        int $post
+    ): PostResource
+    {
+        if (!$this->policy->view($user, $post)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
+        return PostResource::make($service->update($post, $request->validated()));
+    }
 }

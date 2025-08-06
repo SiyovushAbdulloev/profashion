@@ -23,4 +23,11 @@ class PostRepository
     {
         return Post::query()->findOrFail($id);
     }
+
+    public function update(Post $post, array $data): Post
+    {
+        $post->update($data);
+
+        return $post;
+    }
 }
