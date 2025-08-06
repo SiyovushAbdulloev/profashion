@@ -7,6 +7,7 @@ use App\Http\Resources\PostResource;
 use App\Models\Post;
 use App\Policies\PostPolicy;
 use App\Services\PostService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 
@@ -43,12 +44,31 @@ class PostController extends Controller
         PostService $service,
         int $user,
         int $post
-    ): PostResource
-    {
+    ): PostResource {
         if (!$this->policy->view($user, $post)) {
             abort(403, 'This action is unauthorized.');
         }
 
         return PostResource::make($service->update($post, $request->validated()));
+    }
+
+    public function destroy(
+        PostService $service,
+        int $user,
+        int $post
+    ): JsonResponse {
+        if (!$this->policy->view($user, $post)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
+        if ($service->delete($post)) {
+            return response()->json([
+                'message' => 'Post successfully deleted'
+            ]);
+        }
+
+        return response()->json([
+            'message' => 'Couldn\'t delete post'
+        ], 500);
     }
 }

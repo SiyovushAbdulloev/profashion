@@ -30,4 +30,15 @@ class PostRepository
 
         return $post;
     }
+
+    public function delete(Post $post): bool
+    {
+        try {
+            $post->delete();
+
+            return true;
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
 }

@@ -35,4 +35,15 @@ class PostService
 
         return $this->repository->update($post, $data);
     }
+
+    public function delete(int $postId): bool
+    {
+        try {
+            $post = $this->repository->getById($postId);
+
+            return $this->repository->delete($post);
+        } catch (NotFoundExceptionInterface $exception) {
+            return false;
+        }
+    }
 }

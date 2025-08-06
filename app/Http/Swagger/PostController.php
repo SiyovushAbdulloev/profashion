@@ -382,6 +382,91 @@ use OpenApi\Annotations as OA;
  *           )
  *       )
  *  ),
+ *
+ * @OA\Delete(
+ *      path="/api/users/{user}/posts/{id}",
+ *      summary="Delete a user's post",
+ *      tags={"Posts"},
+ *
+ *      @OA\Parameter(
+ *          description="Id of a post",
+ *          name="id",
+ *          in="path",
+ *          required=true,
+ *      ),
+ *
+ *      @OA\Parameter(
+ *          description="Id of a user",
+ *          name="user",
+ *          in="path",
+ *          required=true,
+ *      ),
+ *
+ *      @OA\Response(
+ *          response=200,
+ *          description="Post successfully deleted",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                  property="message",
+ *                  type="string",
+ *                  example="Post successfully deleted",
+ *              )
+ *          )
+ *      ),
+ *
+ *      @OA\Response(
+ *          response=500,
+ *          description="Post cannot be deleted",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                  property="message",
+ *                  type="string",
+ *                  example="Couldn't delete post",
+ *              )
+ *          )
+ *      ),
+ *
+ *      @OA\Response(
+ *            response=404,
+ *            description="User not found|Post not found",
+ *
+ *            @OA\JsonContent(
+ *                @OA\Property(
+ *                     property="message",
+ *                     type="string",
+ *                     example="No query results for model...",
+ *                )
+ *            )
+ *        ),
+ *
+ *     @OA\Response(
+ *            response=422,
+ *            description="Validation errors",
+ *
+ *            @OA\JsonContent(
+ *                @OA\Property(
+ *                    property="message",
+ *                    type="string",
+ *                    example="Body is required",
+ *                ),
+ *                @OA\Property(
+ *                    property="errors",
+ *                    type="object",
+ *
+ *                     @OA\Property(
+ *                         property="body",
+ *                         type="array",
+ *                         @OA\Items(
+ *                             type="string",
+ *                             example="Body must be less than 500 letters",
+ *                         )
+ *                     )
+ *                ),
+ *            )
+ *        )
+ *  )
  */
 class PostController
 {
