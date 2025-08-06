@@ -4,14 +4,18 @@ namespace App\Services;
 
 use App\Models\Comment;
 use App\Repositories\CommentRepository;
+use App\Repositories\PostRepository;
 use App\Repositories\UserRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Psr\Container\NotFoundExceptionInterface;
 
 class CommentService
 {
-    public function __construct(private CommentRepository $repository, private UserRepository $userRepository)
-    {
+    public function __construct(
+        private CommentRepository $repository,
+        private UserRepository $userRepository,
+        private PostRepository $postRepository,
+    ) {
     }
 
     public function getAll(int $user): LengthAwarePaginator
@@ -21,7 +25,12 @@ class CommentService
 
     public function getAllByUser(int $user): LengthAwarePaginator
     {
-        return $this->repository->getAllByUser($user);
+        return $this->repository->getAllByUser($this->userRepository->getById($user));
+    }
+
+    public function getAllByPost(int $post): LengthAwarePaginator
+    {
+        return $this->repository->getAllByPost($this->postRepository->getById($post));
     }
 
     public function create(int $user, int $post, array $data): Comment

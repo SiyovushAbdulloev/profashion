@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Comment;
+use App\Models\Post;
 use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Psr\Container\NotFoundExceptionInterface;
@@ -14,9 +15,14 @@ class CommentRepository
         return $user->comments()->paginate();
     }
 
-    public function getAllByUser(int $user): LengthAwarePaginator
+    public function getAllByUser(User $user): LengthAwarePaginator
     {
-        return Comment::query()->where('user_id', $user)->paginate();
+        return $user->comments()->paginate();
+    }
+
+    public function getAllByPost(Post $post): LengthAwarePaginator
+    {
+        return $post->comments()->paginate();
     }
 
     public function create(User $user, array $data): Comment

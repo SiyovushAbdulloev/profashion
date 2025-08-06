@@ -93,4 +93,9 @@ class CommentController extends Controller
     {
         return CommentResource::collection($service->getAllByUser($user));
     }
+
+    public function postComments(CommentService $service, int $post): AnonymousResourceCollection
+    {
+        return CommentResource::collection($service->getAllByPost($post));
+    }
 }

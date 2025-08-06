@@ -191,22 +191,22 @@ use OpenApi\Annotations as OA;
  *                 @OA\Property(
  *                     property="first",
  *                     type="string",
- *                     example="http://localhost/api/users/1/posts/1/comments?page=1",
+ *                     example="http://localhost/api/users/1/comments?page=1",
  *                 ),
  *                 @OA\Property(
  *                     property="last",
  *                     type="string",
- *                     example="http://localhost/api/users1/posts/1/comments?page=10",
+ *                     example="http://localhost/api/users1/comments?page=10",
  *                 ),
  *                 @OA\Property(
  *                     property="prev",
  *                     type="string",
- *                     example="http://localhost/api/users1/posts/1/comments?page=4",
+ *                     example="http://localhost/api/users1/comments?page=4",
  *                 ),
  *                 @OA\Property(
  *                     property="next",
  *                     type="string",
- *                     example="http://localhost/api/users1/posts/1/comments?page=6",
+ *                     example="http://localhost/api/users1/comments?page=6",
  *                 )
  *             ),
  *
@@ -277,6 +277,144 @@ use OpenApi\Annotations as OA;
  *     @OA\Response(
  *          response=404,
  *          description="User not found",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                   property="message",
+ *                   type="string",
+ *                   example="No query results for model...",
+ *              )
+ *          )
+ *      )
+ * ),
+ *
+ * @OA\Get(
+ *     path="/api/posts/{post}/comments",
+ *     summary="Get paginated post's comments",
+ *     tags={"Comments"},
+ *
+ *     @OA\Parameter(
+ *         description="Id of a post",
+ *         name="post",
+ *         in="path",
+ *         required=true,
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Get paginated post's comments",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="data",
+ *                 type="array",
+ *                 @OA\Items(
+ *                     schema="object",
+ *                     @OA\Property(
+ *                         property="id",
+ *                         type="number",
+ *                         example="1",
+ *                     ),
+ *                     @OA\Property(
+ *                         property="body",
+ *                         type="string",
+ *                         example="Testing post body",
+ *                     ),
+ *                 )
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="links",
+ *                 type="object",
+ *                 @OA\Property(
+ *                     property="first",
+ *                     type="string",
+ *                     example="http://localhost/api/posts/1/comments?page=1",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="last",
+ *                     type="string",
+ *                     example="http://localhost/api/posts/1/comments?page=10",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="prev",
+ *                     type="string",
+ *                     example="http://localhost/api/posts/1/comments?page=4",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="next",
+ *                     type="string",
+ *                     example="http://localhost/api/posts/1/comments?page=6",
+ *                 )
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="meta",
+ *                 type="object",
+ *                 @OA\Property(
+ *                     property="current_page",
+ *                     type="number",
+ *                     example=5,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="from",
+ *                     type="number",
+ *                     example=4,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="last_page",
+ *                     type="number",
+ *                     example=10,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="path",
+ *                     type="string",
+ *                     example="http://localhost/api/posts/1/comments",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="per_page",
+ *                     type="number",
+ *                     example=15,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="to",
+ *                     type="number",
+ *                     example=6,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="total",
+ *                     type="number",
+ *                     example=10,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="links",
+ *                     type="array",
+ *                     @OA\Items(
+ *                         type="object",
+ *                         @OA\Property(
+ *                             property="url",
+ *                             type="string",
+ *                             example="null",
+ *                         ),
+ *                         @OA\Property(
+ *                             property="label",
+ *                             type="string",
+ *                             example="&laquo; Previous",
+ *                         ),
+ *                         @OA\Property(
+ *                             property="active",
+ *                             type="boolean",
+ *                             example=false,
+ *                         ),
+ *                     )
+ *                 ),
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *          response=404,
+ *          description="Post not found",
  *
  *          @OA\JsonContent(
  *              @OA\Property(
