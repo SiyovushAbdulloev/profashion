@@ -46,22 +46,22 @@ use OpenApi\Annotations as OA;
  *                 @OA\Property(
  *                     property="first",
  *                     type="string",
- *                     example="http://localhost/api/users?page=1",
+ *                     example="http://localhost/api/users/1/posts?page=1",
  *                 ),
  *                 @OA\Property(
  *                     property="last",
  *                     type="string",
- *                     example="http://localhost/api/users?page=10",
+ *                     example="http://localhost/api/users/1/posts?page=10",
  *                 ),
  *                 @OA\Property(
  *                     property="prev",
  *                     type="string",
- *                     example="http://localhost/api/users?page=4",
+ *                     example="http://localhost/api/users/1/posts?page=4",
  *                 ),
  *                 @OA\Property(
  *                     property="next",
  *                     type="string",
- *                     example="http://localhost/api/users?page=6",
+ *                     example="http://localhost/api/users/1/posts?page=6",
  *                 )
  *             ),
  *
@@ -86,7 +86,7 @@ use OpenApi\Annotations as OA;
  *                 @OA\Property(
  *                     property="path",
  *                     type="string",
- *                     example="http://localhost/api/users",
+ *                     example="http://localhost/api/users/1/posts",
  *                 ),
  *                 @OA\Property(
  *                     property="per_page",

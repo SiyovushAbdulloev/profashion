@@ -6,6 +6,150 @@
     },
     "paths": {
         "/api": {},
+        "/api/users/{user}/posts/{id}/comments": {
+            "get": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Get paginated user post's comments",
+                "operationId": "152407fdb9cc65ec977ae1b3d90e39cc",
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "description": "Id of a user",
+                        "required": true
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Id of a post",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get paginated user post's comments",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "schema": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "number",
+                                                        "example": "1"
+                                                    },
+                                                    "body": {
+                                                        "type": "string",
+                                                        "example": "Testing post body"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "links": {
+                                            "properties": {
+                                                "first": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users/1/posts/1/comments?page=1"
+                                                },
+                                                "last": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users1/posts/1/comments?page=10"
+                                                },
+                                                "prev": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users1/posts/1/comments?page=4"
+                                                },
+                                                "next": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users1/posts/1/comments?page=6"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "number",
+                                                    "example": 5
+                                                },
+                                                "from": {
+                                                    "type": "number",
+                                                    "example": 4
+                                                },
+                                                "last_page": {
+                                                    "type": "number",
+                                                    "example": 10
+                                                },
+                                                "path": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users/1/posts/1/comments"
+                                                },
+                                                "per_page": {
+                                                    "type": "number",
+                                                    "example": 15
+                                                },
+                                                "to": {
+                                                    "type": "number",
+                                                    "example": 6
+                                                },
+                                                "total": {
+                                                    "type": "number",
+                                                    "example": 10
+                                                },
+                                                "links": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "url": {
+                                                                "type": "string",
+                                                                "example": "null"
+                                                            },
+                                                            "label": {
+                                                                "type": "string",
+                                                                "example": "&laquo; Previous"
+                                                            },
+                                                            "active": {
+                                                                "type": "boolean",
+                                                                "example": false
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "User not found|Post not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No query results for model..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/users/{id}/posts": {
             "get": {
                 "tags": [
@@ -49,19 +193,19 @@
                                             "properties": {
                                                 "first": {
                                                     "type": "string",
-                                                    "example": "http://localhost/api/users?page=1"
+                                                    "example": "http://localhost/api/users/1/posts?page=1"
                                                 },
                                                 "last": {
                                                     "type": "string",
-                                                    "example": "http://localhost/api/users?page=10"
+                                                    "example": "http://localhost/api/users/1/posts?page=10"
                                                 },
                                                 "prev": {
                                                     "type": "string",
-                                                    "example": "http://localhost/api/users?page=4"
+                                                    "example": "http://localhost/api/users/1/posts?page=4"
                                                 },
                                                 "next": {
                                                     "type": "string",
-                                                    "example": "http://localhost/api/users?page=6"
+                                                    "example": "http://localhost/api/users/1/posts?page=6"
                                                 }
                                             },
                                             "type": "object"
@@ -82,7 +226,7 @@
                                                 },
                                                 "path": {
                                                     "type": "string",
-                                                    "example": "http://localhost/api/users"
+                                                    "example": "http://localhost/api/users/1/posts"
                                                 },
                                                 "per_page": {
                                                     "type": "number",
@@ -987,6 +1131,10 @@
         }
     },
     "tags": [
+        {
+            "name": "Comments",
+            "description": "Comments"
+        },
         {
             "name": "Posts",
             "description": "Posts"

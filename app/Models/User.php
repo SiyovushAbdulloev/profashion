@@ -19,6 +19,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property ?Carbon $updated_at
  *
  * @property Collection<Post> $posts
+ * @property Collection<Comment> $comments
  */
 class User extends Authenticatable
 {
@@ -45,5 +46,10 @@ class User extends Authenticatable
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
     }
 }
