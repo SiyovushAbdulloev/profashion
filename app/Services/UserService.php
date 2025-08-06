@@ -28,4 +28,22 @@ class UserService
     {
         return $this->repository->getById($id);
     }
+
+    public function update(int $user, array $data): User
+    {
+        $user = $this->repository->getById($user);
+
+        return $this->repository->update($data, $user);
+    }
+
+    public function delete(int $userId): bool
+    {
+        try {
+            $user = $this->repository->getById($userId);
+
+            return $this->repository->delete($user);
+        } catch (NotFoundExceptionInterface $exception) {
+            return false;
+        }
+    }
 }

@@ -22,4 +22,22 @@ class UserRepository
     {
         return User::query()->findOrFail($id);
     }
+
+    public function update(array $data, User $user): User
+    {
+        $user->update($data);
+
+        return $user;
+    }
+
+    public function delete(User $user): bool
+    {
+        try {
+            $user->delete();
+
+            return true;
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
 }

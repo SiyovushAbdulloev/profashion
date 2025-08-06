@@ -260,6 +260,163 @@ use OpenApi\Annotations as OA;
  *             )
  *         )
  *     )
+ * ),
+ *
+ * @OA\Put(
+ *     path="/api/users/{id}",
+ *     summary="Update a user",
+ *     tags={"Users"},
+ *
+ *     @OA\Parameter(
+ *         description="Id of a user",
+ *         name="id",
+ *         in="path",
+ *         required=true
+ *     ),
+ *
+ *     @OA\RequestBody(
+ *          @OA\JsonContent(
+ *                  @OA\Property(
+ *                      property="name",
+ *                      type="string",
+ *                      example="Maximum 255 letters",
+ *                  ),
+ *                  @OA\Property(
+ *                      property="email",
+ *                      type="string",
+ *                      example="validemail@gmail.com",
+ *                  ),
+ *                  @OA\Property(
+ *                      property="password",
+ *                      type="string",
+ *                      example="Minimum 8 letters",
+ *                  ),
+ *                  @OA\Property(
+ *                      property="password_confirmation",
+ *                      type="string",
+ *                      example="Minimum 8 letters",
+ *                  ),
+ *          )
+ *      ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="User successfully updated",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="data",
+ *                 type="object",
+ *
+ *                 @OA\Property(
+ *                     property="id",
+ *                     type="number",
+ *                     example=3,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="name",
+ *                     type="string",
+ *                     example="Full name testing",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="email",
+ *                     type="string",
+ *                     example="testing@gmail.com",
+ *                 ),
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *          response=404,
+ *          description="User not found",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                   property="message",
+ *                   type="string",
+ *                   example="No query results for model...",
+ *              )
+ *          )
+ *      ),
+ *
+ *     @OA\Response(
+ *          response=422,
+ *          description="Validation errors",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                  property="message",
+ *                  type="string",
+ *                  example="Email must be unique",
+ *              ),
+ *              @OA\Property(
+ *                  property="errors",
+ *                  type="object",
+ *
+ *                   @OA\Property(
+ *                       property="email",
+ *                       type="array",
+ *                       @OA\Items(
+ *                           type="string",
+ *                           example="Email is required",
+ *                       )
+ *                   )
+ *              ),
+ *          )
+ *      )
+ * ),
+ *
+ * @OA\Delete(
+ *     path="/api/users/{id}",
+ *     summary="Delete a user",
+ *     tags={"Users"},
+ *
+ *     @OA\Parameter(
+ *         description="Id of a user",
+ *         name="id",
+ *         in="path",
+ *         required=true,
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="User successfully deleted",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="User successfully deleted",
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=500,
+ *         description="User cannot be deleted",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="message",
+ *                 type="string",
+ *                 example="Couldn't delete user",
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *           response=404,
+ *           description="User not found",
+ *
+ *           @OA\JsonContent(
+ *               @OA\Property(
+ *                    property="message",
+ *                    type="string",
+ *                    example="No query results for model...",
+ *               )
+ *           )
+ *       ),
  * )
  */
 class UserController
