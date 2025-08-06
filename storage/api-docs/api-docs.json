@@ -176,7 +176,7 @@
                                 "properties": {
                                     "body": {
                                         "type": "string",
-                                        "example": "Some body of a post"
+                                        "example": "Some body of a comment"
                                     }
                                 },
                                 "type": "object"
@@ -251,6 +251,94 @@
                     },
                     "403": {
                         "description": "User can get only their posts' data",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "This action is unauthorized."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/{user}/posts/{post}/comments/{id}": {
+            "get": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Get user post's comment by id",
+                "operationId": "708d31d5ead8906aed52e4a2b5452137",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Id of a comment",
+                        "required": true
+                    },
+                    {
+                        "name": "post",
+                        "in": "path",
+                        "description": "Id of a post",
+                        "required": true
+                    },
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "description": "Id of a user",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User post comment's data",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "number",
+                                                    "example": 10
+                                                },
+                                                "body": {
+                                                    "type": "string",
+                                                    "example": "Testing body of a comment"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "User not found|Post not found|Comment not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No query results for model..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "User can get only their comments' data",
                         "content": {
                             "application/json": {
                                 "schema": {

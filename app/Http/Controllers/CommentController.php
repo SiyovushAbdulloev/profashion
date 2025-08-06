@@ -20,7 +20,7 @@ class CommentController extends Controller
         int $user,
         int $post
     ): AnonymousResourceCollection {
-        if (!$this->policy->view($user, $post)) {
+        if (!$this->policy->index($user, $post)) {
             abort(403, 'This action is unauthorized.');
         }
 
@@ -33,10 +33,23 @@ class CommentController extends Controller
         int $user,
         int $post
     ): PostResource {
-        if (!$this->policy->view($user, $post)) {
+        if (!$this->policy->index($user, $post)) {
             abort(403, 'This action is unauthorized.');
         }
 
         return PostResource::make($service->create($user, $post, $request->validated()));
+    }
+
+    public function show(
+        CommentService $service,
+        int $user,
+        int $post,
+        int $comment
+    ): CommentResource {
+        if (!$this->policy->view($user, $post, $comment)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
+        return CommentResource::make($service->getById($comment));
     }
 }

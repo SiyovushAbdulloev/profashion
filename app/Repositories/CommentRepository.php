@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Models\Comment;
 use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Psr\Container\NotFoundExceptionInterface;
 
 class CommentRepository
 {
@@ -16,5 +17,10 @@ class CommentRepository
     public function create(User $user, array $data): Comment
     {
         return $user->comments()->create($data);
+    }
+
+    public function getById(int $id): Comment|NotFoundExceptionInterface
+    {
+        return Comment::query()->findOrFail($id);
     }
 }

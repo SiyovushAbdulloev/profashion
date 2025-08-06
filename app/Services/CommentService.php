@@ -6,6 +6,7 @@ use App\Models\Comment;
 use App\Repositories\CommentRepository;
 use App\Repositories\UserRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Psr\Container\NotFoundExceptionInterface;
 
 class CommentService
 {
@@ -23,5 +24,10 @@ class CommentService
         $data['post_id'] = $post;
 
         return $this->repository->create($this->userRepository->getById($user), $data);
+    }
+
+    public function getById(int $id): Comment|NotFoundExceptionInterface
+    {
+        return $this->repository->getById($id);
     }
 }
