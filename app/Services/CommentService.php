@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Comment;
 use App\Repositories\CommentRepository;
 use App\Repositories\UserRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -15,5 +16,12 @@ class CommentService
     public function getAll(int $user): LengthAwarePaginator
     {
         return $this->repository->getAll($this->userRepository->getById($user));
+    }
+
+    public function create(int $user, int $post, array $data): Comment
+    {
+        $data['post_id'] = $post;
+
+        return $this->repository->create($this->userRepository->getById($user), $data);
     }
 }

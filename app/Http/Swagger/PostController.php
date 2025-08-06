@@ -380,7 +380,20 @@ use OpenApi\Annotations as OA;
  *                    )
  *               ),
  *           )
- *       )
+ *       ),
+ *
+ *     @OA\Response(
+ *           response=403,
+ *           description="User can get only their posts' data",
+ *
+ *           @OA\JsonContent(
+ *               @OA\Property(
+ *                    property="message",
+ *                    type="string",
+ *                    example="This action is unauthorized.",
+ *               )
+ *           )
+ *       ),
  *  ),
  *
  * @OA\Delete(
@@ -465,7 +478,20 @@ use OpenApi\Annotations as OA;
  *                     )
  *                ),
  *            )
- *        )
+ *        ),
+ *
+ *     @OA\Response(
+ *           response=403,
+ *           description="User can get only their posts' data",
+ *
+ *           @OA\JsonContent(
+ *               @OA\Property(
+ *                    property="message",
+ *                    type="string",
+ *                    example="This action is unauthorized.",
+ *               )
+ *           )
+ *       ),
  *  )
  */
 class PostController

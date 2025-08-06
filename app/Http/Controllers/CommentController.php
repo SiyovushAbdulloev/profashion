@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Comment\StoreRequest;
 use App\Http\Resources\CommentResource;
+use App\Http\Resources\PostResource;
 use App\Policies\CommentPolicy;
 use App\Services\CommentService;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -23,5 +25,18 @@ class CommentController extends Controller
         }
 
         return CommentResource::collection($service->getAll($user));
+    }
+
+    public function store(
+        StoreRequest $request,
+        CommentService $service,
+        int $user,
+        int $post
+    ): PostResource {
+        if (!$this->policy->view($user, $post)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
+        return PostResource::make($service->create($user, $post, $request->validated()));
     }
 }
