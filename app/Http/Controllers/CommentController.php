@@ -80,12 +80,17 @@ class CommentController extends Controller
 
         if ($service->delete($comment)) {
             return response()->json([
-                'message' => 'Comment successfully deleted'
+                'message' => 'Comment successfully deleted',
             ]);
         }
 
         return response()->json([
-            'message' => 'Couldn\'t delete comment'
+            'message' => 'Couldn\'t delete comment',
         ], 500);
+    }
+
+    public function userComments(CommentService $service, int $user): AnonymousResourceCollection
+    {
+        return CommentResource::collection($service->getAllByUser($user));
     }
 }

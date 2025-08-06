@@ -10,6 +10,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::get('/users/{user}/comments', [CommentController::class, 'userComments']);
 Route::apiResource('/users', UserController::class);
 Route::apiResource('/users.posts', PostController::class);
 Route::apiResource('/users.posts.comments', CommentController::class);

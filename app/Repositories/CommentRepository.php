@@ -14,6 +14,11 @@ class CommentRepository
         return $user->comments()->paginate();
     }
 
+    public function getAllByUser(int $user): LengthAwarePaginator
+    {
+        return Comment::query()->where('user_id', $user)->paginate();
+    }
+
     public function create(User $user, array $data): Comment
     {
         return $user->comments()->create($data);

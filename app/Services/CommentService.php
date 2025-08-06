@@ -19,6 +19,11 @@ class CommentService
         return $this->repository->getAll($this->userRepository->getById($user));
     }
 
+    public function getAllByUser(int $user): LengthAwarePaginator
+    {
+        return $this->repository->getAllByUser($user);
+    }
+
     public function create(int $user, int $post, array $data): Comment
     {
         $data['post_id'] = $post;
