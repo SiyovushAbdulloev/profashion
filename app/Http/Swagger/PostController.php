@@ -141,6 +141,86 @@ use OpenApi\Annotations as OA;
  *              )
  *          )
  *      )
+ * ),
+ *
+ * @OA\Post(
+ *     path="/api/users/{id}/posts",
+ *     summary="Create post of user",
+ *     tags={"Posts"},
+ *
+ *     @OA\Parameter(
+ *         description="Id of a user",
+ *         name="id",
+ *         in="path",
+ *         required=true,
+ *     ),
+ *
+ *     @OA\RequestBody(
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="body",
+ *                 type="string",
+ *                 example="Some body of a post",
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="User's post successfully created",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="id",
+ *                 type="number",
+ *                 example=1,
+ *             ),
+ *             @OA\Property(
+ *                 property="body",
+ *                 type="string",
+ *                 example="Sample created post",
+ *             ),
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *           response=404,
+ *           description="User not found",
+ *
+ *           @OA\JsonContent(
+ *               @OA\Property(
+ *                    property="message",
+ *                    type="string",
+ *                    example="No query results for model...",
+ *               )
+ *           )
+ *       ),
+ *
+ *     @OA\Response(
+ *           response=422,
+ *           description="Validation errors",
+ *
+ *           @OA\JsonContent(
+ *               @OA\Property(
+ *                   property="message",
+ *                   type="string",
+ *                   example="Body is required",
+ *               ),
+ *               @OA\Property(
+ *                   property="errors",
+ *                   type="object",
+ *
+ *                    @OA\Property(
+ *                        property="body",
+ *                        type="array",
+ *                        @OA\Items(
+ *                            type="string",
+ *                            example="Body is maximum 500 letters",
+ *                        )
+ *                    )
+ *               ),
+ *           )
+ *       )
  * )
  */
 class PostController

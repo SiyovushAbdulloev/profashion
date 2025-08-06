@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Post;
 use App\Repositories\PostRepository;
 use App\Repositories\UserRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -15,5 +16,10 @@ class PostService
     public function getAll(int $user): LengthAwarePaginator
     {
         return $this->repository->getAll($this->userRepository->getById($user));
+    }
+
+    public function create(int $user, array $data): Post
+    {
+        return $this->repository->create($this->userRepository->getById($user), $data);
     }
 }
