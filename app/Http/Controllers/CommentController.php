@@ -7,6 +7,7 @@ use App\Http\Resources\CommentResource;
 use App\Http\Resources\PostResource;
 use App\Policies\CommentPolicy;
 use App\Services\CommentService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CommentController extends Controller
@@ -65,5 +66,26 @@ class CommentController extends Controller
         }
 
         return PostResource::make($service->update($comment, $request->validated()));
+    }
+
+    public function destroy(
+        CommentService $service,
+        int $user,
+        int $post,
+        int $comment
+    ): JsonResponse {
+        if (!$this->policy->view($user, $post, $comment)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
+        if ($service->delete($comment)) {
+            return response()->json([
+                'message' => 'Comment successfully deleted'
+            ]);
+        }
+
+        return response()->json([
+            'message' => 'Couldn\'t delete comment'
+        ], 500);
     }
 }

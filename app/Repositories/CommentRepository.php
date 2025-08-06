@@ -30,4 +30,15 @@ class CommentRepository
 
         return $comment;
     }
+
+    public function delete(Comment $comment): bool
+    {
+        try {
+            $comment->delete();
+
+            return true;
+        } catch (\Exception $e) {
+            return false;
+        }
+    }
 }

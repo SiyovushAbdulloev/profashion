@@ -37,4 +37,15 @@ class CommentService
 
         return $this->repository->update($comment, $data);
     }
+
+    public function delete(int $commentId): bool
+    {
+        try {
+            $comment = $this->repository->getById($commentId);
+
+            return $this->repository->delete($comment);
+        } catch (NotFoundExceptionInterface $exception) {
+            return false;
+        }
+    }
 }
