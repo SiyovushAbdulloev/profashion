@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Psr\Container\NotFoundExceptionInterface;
 
 class PostRepository
 {
@@ -16,5 +17,10 @@ class PostRepository
     public function create(User $user, array $data): Post
     {
         return $user->posts()->create($data);
+    }
+
+    public function getById(int $id): Post|NotFoundExceptionInterface
+    {
+        return Post::query()->findOrFail($id);
     }
 }

@@ -221,7 +221,75 @@ use OpenApi\Annotations as OA;
  *               ),
  *           )
  *       )
- * )
+ * ),
+ *
+ * @OA\Get(
+ *      path="/api/users/{user}/posts/{id}",
+ *      summary="Get user's post by id",
+ *      tags={"Posts"},
+ *
+ *      @OA\Parameter(
+ *          description="Id of a post",
+ *          in="path",
+ *          name="id",
+ *          required=true,
+ *      ),
+ *
+ *      @OA\Parameter(
+ *          description="Id of a user",
+ *          in="path",
+ *          name="user",
+ *          required=true,
+ *      ),
+ *
+ *      @OA\Response(
+ *          response=200,
+ *          description="User post's data",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                   property="data",
+ *                   type="object",
+ *                   @OA\Property(
+ *                       property="id",
+ *                       type="number",
+ *                       example=10,
+ *                   ),
+ *                   @OA\Property(
+ *                       property="body",
+ *                       type="string",
+ *                       example="Testing body of a post",
+ *                   ),
+ *               )
+ *          )
+ *      ),
+ *
+ *      @OA\Response(
+ *          response=404,
+ *          description="User not found|Post not found",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                   property="message",
+ *                   type="string",
+ *                   example="No query results for model...",
+ *              )
+ *          )
+ *      ),
+ *
+ *      @OA\Response(
+ *          response=403,
+ *          description="User can get only their posts' data",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                   property="message",
+ *                   type="string",
+ *                   example="This action is unauthorized.",
+ *              )
+ *          )
+ *      ),
+ *  ),
  */
 class PostController
 {

@@ -6,6 +6,7 @@ use App\Models\Post;
 use App\Repositories\PostRepository;
 use App\Repositories\UserRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Psr\Container\NotFoundExceptionInterface;
 
 class PostService
 {
@@ -21,5 +22,10 @@ class PostService
     public function create(int $user, array $data): Post
     {
         return $this->repository->create($this->userRepository->getById($user), $data);
+    }
+
+    public function getById(int $id): Post|NotFoundExceptionInterface
+    {
+        return $this->repository->getById($id);
     }
 }

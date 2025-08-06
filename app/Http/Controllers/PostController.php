@@ -4,11 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Post\StoreRequest;
 use App\Http\Resources\PostResource;
+use App\Models\Post;
+use App\Policies\PostPolicy;
 use App\Services\PostService;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
+    public function __construct(private PostPolicy $policy)
+    {
+    }
+
     public function index(PostService $service, int $user): AnonymousResourceCollection
     {
         return PostResource::collection($service->getAll($user));
@@ -20,5 +27,14 @@ class PostController extends Controller
         int $user
     ): PostResource {
         return PostResource::make($service->create($user, $request->validated()));
+    }
+
+    public function show(PostService $service, int $user, int $post): PostResource
+    {
+        if (!$this->policy->view($user, $post)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
+        return PostResource::make($service->getById($post));
     }
 }
