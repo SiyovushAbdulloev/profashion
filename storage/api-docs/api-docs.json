@@ -6,6 +6,144 @@
     },
     "paths": {
         "/api": {},
+        "/api/users/{id}/posts": {
+            "get": {
+                "tags": [
+                    "Posts"
+                ],
+                "summary": "Get paginated user's posts",
+                "operationId": "f70a00dfbc34686edc3dfc98b9889589",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Id of a user",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Get paginated user's posts",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "schema": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "number",
+                                                        "example": "1"
+                                                    },
+                                                    "body": {
+                                                        "type": "string",
+                                                        "example": "Testing post body"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "links": {
+                                            "properties": {
+                                                "first": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users?page=1"
+                                                },
+                                                "last": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users?page=10"
+                                                },
+                                                "prev": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users?page=4"
+                                                },
+                                                "next": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users?page=6"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "meta": {
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "number",
+                                                    "example": 5
+                                                },
+                                                "from": {
+                                                    "type": "number",
+                                                    "example": 4
+                                                },
+                                                "last_page": {
+                                                    "type": "number",
+                                                    "example": 10
+                                                },
+                                                "path": {
+                                                    "type": "string",
+                                                    "example": "http://localhost/api/users"
+                                                },
+                                                "per_page": {
+                                                    "type": "number",
+                                                    "example": 15
+                                                },
+                                                "to": {
+                                                    "type": "number",
+                                                    "example": 6
+                                                },
+                                                "total": {
+                                                    "type": "number",
+                                                    "example": 10
+                                                },
+                                                "links": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "properties": {
+                                                            "url": {
+                                                                "type": "string",
+                                                                "example": "null"
+                                                            },
+                                                            "label": {
+                                                                "type": "string",
+                                                                "example": "&laquo; Previous"
+                                                            },
+                                                            "active": {
+                                                                "type": "boolean",
+                                                                "example": false
+                                                            }
+                                                        },
+                                                        "type": "object"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "User not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "No query results for model..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/users": {
             "get": {
                 "tags": [
@@ -21,21 +159,25 @@
                                 "schema": {
                                     "properties": {
                                         "data": {
-                                            "properties": {
-                                                "id": {
-                                                    "type": "number",
-                                                    "example": "1"
+                                            "type": "array",
+                                            "items": {
+                                                "schema": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "number",
+                                                        "example": "1"
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "example": "Testing full name"
+                                                    },
+                                                    "email": {
+                                                        "type": "string",
+                                                        "example": "testing@gmail.com"
+                                                    }
                                                 },
-                                                "name": {
-                                                    "type": "string",
-                                                    "example": "Testing full name"
-                                                },
-                                                "email": {
-                                                    "type": "string",
-                                                    "example": "testing@gmail.com"
-                                                }
-                                            },
-                                            "type": "object"
+                                                "type": "object"
+                                            }
                                         },
                                         "links": {
                                             "properties": {
@@ -461,6 +603,10 @@
         }
     },
     "tags": [
+        {
+            "name": "Posts",
+            "description": "Posts"
+        },
         {
             "name": "Users",
             "description": "Users"

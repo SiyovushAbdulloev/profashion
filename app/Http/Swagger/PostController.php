@@ -1,0 +1,149 @@
+<?php
+
+namespace App\Http\Swagger;
+
+use OpenApi\Annotations as OA;
+
+/**
+ * @OA\Get(
+ *     path="/api/users/{id}/posts",
+ *     summary="Get paginated user's posts",
+ *     tags={"Posts"},
+ *
+ *     @OA\Parameter(
+ *         description="Id of a user",
+ *         name="id",
+ *         in="path",
+ *         required=true,
+ *     ),
+ *
+ *     @OA\Response(
+ *         response=200,
+ *         description="Get paginated user's posts",
+ *
+ *         @OA\JsonContent(
+ *             @OA\Property(
+ *                 property="data",
+ *                 type="array",
+ *                 @OA\Items(
+ *                     schema="object",
+ *                     @OA\Property(
+ *                         property="id",
+ *                         type="number",
+ *                         example="1",
+ *                     ),
+ *                     @OA\Property(
+ *                         property="body",
+ *                         type="string",
+ *                         example="Testing post body",
+ *                     ),
+ *                 )
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="links",
+ *                 type="object",
+ *                 @OA\Property(
+ *                     property="first",
+ *                     type="string",
+ *                     example="http://localhost/api/users?page=1",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="last",
+ *                     type="string",
+ *                     example="http://localhost/api/users?page=10",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="prev",
+ *                     type="string",
+ *                     example="http://localhost/api/users?page=4",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="next",
+ *                     type="string",
+ *                     example="http://localhost/api/users?page=6",
+ *                 )
+ *             ),
+ *
+ *             @OA\Property(
+ *                 property="meta",
+ *                 type="object",
+ *                 @OA\Property(
+ *                     property="current_page",
+ *                     type="number",
+ *                     example=5,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="from",
+ *                     type="number",
+ *                     example=4,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="last_page",
+ *                     type="number",
+ *                     example=10,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="path",
+ *                     type="string",
+ *                     example="http://localhost/api/users",
+ *                 ),
+ *                 @OA\Property(
+ *                     property="per_page",
+ *                     type="number",
+ *                     example=15,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="to",
+ *                     type="number",
+ *                     example=6,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="total",
+ *                     type="number",
+ *                     example=10,
+ *                 ),
+ *                 @OA\Property(
+ *                     property="links",
+ *                     type="array",
+ *                     @OA\Items(
+ *                         type="object",
+ *                         @OA\Property(
+ *                             property="url",
+ *                             type="string",
+ *                             example="null",
+ *                         ),
+ *                         @OA\Property(
+ *                             property="label",
+ *                             type="string",
+ *                             example="&laquo; Previous",
+ *                         ),
+ *                         @OA\Property(
+ *                             property="active",
+ *                             type="boolean",
+ *                             example=false,
+ *                         ),
+ *                     )
+ *                 ),
+ *             )
+ *         )
+ *     ),
+ *
+ *     @OA\Response(
+ *          response=404,
+ *          description="User not found",
+ *
+ *          @OA\JsonContent(
+ *              @OA\Property(
+ *                   property="message",
+ *                   type="string",
+ *                   example="No query results for model...",
+ *              )
+ *          )
+ *      )
+ * )
+ */
+class PostController
+{
+
+}

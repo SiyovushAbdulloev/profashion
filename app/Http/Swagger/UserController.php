@@ -17,22 +17,25 @@ use OpenApi\Annotations as OA;
  *         @OA\JsonContent(
  *             @OA\Property(
  *                 property="data",
- *                 type="object",
- *                 @OA\Property(
- *                     property="id",
- *                     type="number",
- *                     example="1",
- *                 ),
- *                 @OA\Property(
- *                     property="name",
- *                     type="string",
- *                     example="Testing full name",
- *                 ),
- *                 @OA\Property(
- *                     property="email",
- *                     type="string",
- *                     example="testing@gmail.com",
- *                 ),
+ *                 type="array",
+ *                 @OA\Items(
+ *                     schema="object",
+ *                     @OA\Property(
+ *                         property="id",
+ *                         type="number",
+ *                         example="1",
+ *                     ),
+ *                     @OA\Property(
+ *                         property="name",
+ *                         type="string",
+ *                         example="Testing full name",
+ *                     ),
+ *                     @OA\Property(
+ *                         property="email",
+ *                         type="string",
+ *                         example="testing@gmail.com",
+ *                     ),
+ *                 )
  *             ),
  *
  *             @OA\Property(
