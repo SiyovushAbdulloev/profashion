@@ -5,6 +5,7 @@
 /public/storage
 /storage/*.key
 /storage/db-data
+/storage/db-test-data
 /vendor
 .env
 .env.backup

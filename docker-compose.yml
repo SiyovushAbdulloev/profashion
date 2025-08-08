@@ -37,3 +37,14 @@ services:
             - './storage/db-data:/var/lib/mysql'
         networks:
             - profashion
+    mysql-test:
+        image: mysql:8.1.0
+        ports:
+            - "3307:3306"
+        environment:
+            MYSQL_DATABASE: profashion
+            MYSQL_ROOT_PASSWORD: password
+        volumes:
+            - './storage/db-test-data:/var/lib/mysql'
+        networks:
+            - profashion
